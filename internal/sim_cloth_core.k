@@ -1,4 +1,4 @@
-namespace core;
+namespace sim_cloth_core;
 
 import std;
 

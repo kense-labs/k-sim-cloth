@@ -1,7 +1,7 @@
 namespace sim_cloth;
 
 import std;
-import .internal.core;
+import .internal.sim_cloth_core;
 
 struct ClothEdge {
     cur_len:         i64 = 120,
@@ -36,7 +36,7 @@ fn solve_cloth(req: ClothEdge&) -> ClothCorrection {
     if wsum == 0 {
         return ClothCorrection { ok: true, rc: 0, move0: 0, move1: 0 };
     }
-    let delta = core::pbd_delta(req.cur_len, req.rest_len, req.stiffness_milli);
+    let delta = sim_cloth_core::pbd_delta(req.cur_len, req.rest_len, req.stiffness_milli);
     let d0 = (delta * req.inv_m0) / wsum;
     let d1 = delta - d0;
     return ClothCorrection { ok: true, rc: 0, move0: d0, move1: -d1 };

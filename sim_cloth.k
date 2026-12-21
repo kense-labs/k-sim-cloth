@@ -18,14 +18,14 @@ struct ClothCorrection {
     move1: i64  = 0,
 }
 
-fn cloth_diagnostic(rc: i64) -> const u8[:] {
+inline fn cloth_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_edge_lengths"; }
     if rc == 2 { return "invalid_inverse_mass_or_stiffness"; }
     return "unknown_error";
 }
 
-fn solve_cloth(req: ClothEdge&) -> ClothCorrection {
+inline fn solve_cloth(req: ClothEdge&) -> ClothCorrection {
     if req.cur_len < 0 || req.rest_len <= 0 {
         return ClothCorrection { ok: false, rc: 1, .. };
     }
